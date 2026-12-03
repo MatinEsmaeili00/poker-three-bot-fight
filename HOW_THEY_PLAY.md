@@ -8,10 +8,11 @@ actually do across the recorded games. No code needed. Poker words are explained
 10 and 20 and never go up. A game lasts up to 100 hands. Whoever has the most chips at the end
 wins, and it ends early if one bot wins every chip. Only first place counts.
 
-**Where the numbers come from.** Every number below was measured in the recorded games. We know
-every player's cards, so we can tell, for example, whether a bet was made with a real hand or with
-nothing. The numbers come from the 1,002 offline games, which play exactly like the real server
-([proof](results/verify/README.md)). They will be refreshed with the 10,000-game run when it finishes.
+**Where the numbers come from.** Every number below was measured in **10,002 recorded games**
+(offline, which plays exactly like the real server: [proof](results/verify/README.md)). Every
+player's cards are recorded, so we can tell, for example, whether a bet was made with a real hand or
+with nothing. The 1,002 games played on the **real server** show the same patterns; where it
+matters, both are given.
 
 ---
 
@@ -20,20 +21,22 @@ nothing. The numbers come from the 1,002 offline games, which play exactly like 
 | | **Apex** (your bot) | **texas-bot** | **The challenger** |
 |---|---|---|---|
 | Style in one line | Aggressive bettor and thief: bets a lot, gives up when someone fights back | Careful about what it bets, but calls too much | Tight before the flop, steals after it, then freezes once it is safely ahead |
-| Games won | 34.4% | 17.1% | **48.5%** |
-| Chips won or lost per game | **+191** | −168 | −23 |
-| Plays the hand (puts chips in before the flop) | 48% of hands | 47% | 40% |
-| Bets when nobody else has bet after the flop | 57% | 27% | 62% |
-| Bets after the flop with no pair at all | 43% of its bets | 13% | 52% |
+| **Games won** | 33.5% | 19.6% | **47.0%** |
+| Chips won or lost per game | **+142** | −86 | −56 |
+| Plays the hand (puts chips in before the flop) | 49% of hands | 46% | 40% |
+| Bets when nobody else has bet after the flop | 56% | 26% | 61% |
+| Bets after the flop with no pair at all | 44% of its bets | 13% | 53% |
 | Gives up when someone bets after the flop | 72% | 48% | 52% |
-| Kept a lead it could not lose | lost 11 of 261 | lost 59 of 186 | **lost 0 of 419** |
+| Lost a game after reaching a lead nobody could catch | 92 of 2,574 | 581 of 2,068 | **0 of 4,158** |
+
+(Games won on the real server, 1,002 games: the challenger 48.5%, Apex 31.9%, texas-bot 19.6%.)
 
 **Who wins and why, in five sentences.** Apex wins the most chips, mostly from texas-bot. texas-bot
-calls too often and only bets when it has a real hand, so it is easy to read. Usually texas-bot is
-knocked out first, and then **the game is decided heads-up between Apex and the challenger. The
-challenger wins 79% of those endings, even many where Apex starts with more chips.** The challenger
-also gets ahead by the middle of the game more often than the others. Once its lead can no longer be
-caught, it stops playing, so it never gives that lead back.
+calls too often and only bets when it has a real hand, so it is easy to read. After the first bot is
+knocked out, the last two play heads-up. **When those two are Apex and the challenger (a third of
+all games), the challenger wins 79% of the time, even in many games where Apex starts with more
+chips.** The challenger also gets ahead by the middle of the game more often than the others. Once
+its lead can no longer be caught, it stops playing, so it never gives that lead back.
 
 ---
 
@@ -65,45 +68,45 @@ that gives it the best chance of **finishing the game in first place**.
 
 - **Before the flop it plays a lot of hands.** If nobody has raised yet, it raises 48% of the time,
   just calls 24% (a "limp"), and folds 26%. If someone has raised, it folds 65%, calls 30%, and
-  re-raises 5%.
-- **After the flop it is the most active bettor** (together with the challenger). When nobody has
-  bet, Apex bets 57% of the time. 43% of those bets are made with **no pair at all**. These are
-  bluffs or bets on a draw.
-- **When someone bets into it, it usually gives up: 72% of the time.** It continues mainly when it
-  really has something.
-- So most of what Apex wins comes **without a showdown**. It wins about 43 of every 100 hands it
+  re-raises 6%.
+- **After the flop it bets often.** When nobody has bet, Apex bets 56% of the time. 44% of those
+  bets are made with **no pair at all**: bluffs or bets on a draw. Another 37% are with one pair,
+  and 19% with two pair or better.
+- **When someone bets into it, it usually gives up: 72% of the time.** It calls 21% and raises 7%.
+- So most of what Apex wins comes **without a showdown**. It wins about 42 of every 100 hands it
   is dealt that way, more than either other bot.
-- It reaches a showdown in only 6 of every 100 hands and wins 54% of them.
-- It goes all-in in about 1 hand in 100 and wins 56% of those.
+- It reaches a showdown in only 6 of every 100 hands and wins 53% of them. It goes all-in in about
+  1 hand in 100 and wins 56% of those.
+- Decisions take 12 ms on average (the slowest took 0.1 s; the server allows 5 s).
 
 **Strengths**
 
-- It takes chips from texas-bot steadily, about +173 per game. texas-bot bets only with real hands,
-  so Apex can fold cheaply when texas-bot bets and keep betting when texas-bot checks.
-- It wins the games that end early. When a game ends because someone loses all their chips, Apex is
-  the winner 43% of the time, the most of the three.
+- **It takes chips from texas-bot steadily, about +148 per game.** texas-bot bets only with real
+  hands, so Apex can fold cheaply when texas-bot bets and keep betting when texas-bot checks.
+- **Heads-up against texas-bot it is excellent.** It wins 71% of those endings, keeps 91% of the
+  leads it starts with, and comes back from behind in 59% of the rest.
 
 **Weak spots**
 
-- **Heads-up against the challenger, which is where most games are decided.** In 37% of games
-  texas-bot is knocked out first and Apex is left alone with the challenger. The challenger wins 79%
-  of those endings (298 of 375). Even when Apex starts the heads-up with more chips, it wins only
-  about half the time (50 of 106). When the challenger starts ahead, it wins 90% (242 of 269).
-  Against texas-bot heads-up, by contrast, Apex is excellent: it keeps 96% of its leads and wins 76%
-  overall. [Game 426](games-in-english/game-00426.md) shows the pattern. Apex was up 2,892 to 108,
-  gave most of it back over the next 20 hands, then re-raised and went all-in with ace-high and lost.
-- **It keeps playing when it can no longer lose.** In 261 games, Apex reached a lead the others
+- **Heads-up against the challenger.** In 34% of games, texas-bot is knocked out first and Apex is
+  left alone with the challenger. The challenger wins **79%** of those endings (2,703 of 3,403).
+  Even when Apex starts the heads-up with more chips, it wins only **43%** (455 of 1,047). When the
+  challenger starts ahead, it wins 90%. On the real server it was the same: the challenger won 300
+  of 362, and Apex converted 46 of its 107 leads. [Game 426](games-in-english/game-00426.md) shows
+  the pattern: Apex was up 2,892 to 108, gave most of it back over 20 hands, then re-raised and went
+  all-in with ace-high and lost. **This is the single biggest thing between Apex and more wins.**
+- **It keeps playing when it can no longer lose.** In 2,574 games, Apex reached a lead the others
   could not catch: it had more chips than the other two together, plus every blind still to come.
-  In 11 of those games it kept playing big pots and lost. The challenger simply stops in that
-  situation and lost 0 of 419. A "stop when the lead is safe" rule would have turned those 11 games
-  (1.1% of all games) into wins.
-- **It falls behind in the middle of the game.** At hand 50, Apex's typical stack is 841, below the
-  1,000 it started with. The challenger's is 1,210. Apex makes its money in a few big pots and loses
-  small ones along the way. When the game runs the full 100 hands, the challenger has often already
-  locked first place.
-- **It gives up a lot when bet into (72%).** The challenger bets 62% of the time when checked to,
-  and more than half of those bets have nothing. Against it, Apex may be folding too often.
-  (This is an idea to test, not something measured yet.)
+  It kept playing big pots, and lost 92 of those games. The challenger simply stops in that
+  situation and lost none. A "stop when the lead is safe" rule would have turned those 92 games
+  (0.9% of all games) into wins.
+- **It falls behind in the middle of the game.** At hand 50, Apex's typical stack is 803, below the
+  1,000 it started with, and it is the chip leader in only 24% of games. The challenger's typical
+  stack is 1,178, and it leads in 45%. Apex makes its money in a few big pots and loses small ones
+  along the way.
+- **It gives up a lot when bet into (72%).** The challenger bets 61% of the time when checked to,
+  and more than half of those bets have nothing. Against the challenger, Apex may be folding too
+  often, especially heads-up. (This is an idea to test, not something measured yet.)
 
 ---
 
@@ -131,29 +134,33 @@ probably holds, and compares that chance with the price of calling.
 
 **What it did in the games**
 
-- **Raise or fold, never limp.** If nobody has raised, it raises 47% of the time and folds 44%. It
-  limped only 0.05% of the time.
+- **Raise or fold, never limp.** If nobody has raised, it raises 47% of the time and folds 44%.
+  It almost never limped.
 - **It calls preflop raises more than the others:** 52% of the time. It folds 41% and re-raises 7%.
-- **After the flop it rarely bets, but often calls.** When nobody has bet, it bets only 27% of the
+- **After the flop it rarely bets, but often calls.** When nobody has bet, it bets only 26% of the
   time, the least of the three. When someone bets, it calls 49% of the time, the most of the three.
-- **Its bets are honest.** Only 13% of its bets after the flop are made with no pair. Most are made
-  with a pair (45%) or with two pair or better (42%).
-- It reaches a showdown the most (10 of every 100 hands) but wins only 49% of them.
+  It folds 48% and almost never raises (3.5%).
+- **Its bets are honest.** Only 13% of its bets after the flop are made with no pair. 45% are with
+  one pair and 42% with two pair or better.
+- It reaches a showdown the most (10 of every 100 hands) and wins half of them.
+- Decisions take 49 ms on average (the slowest took 0.45 s).
 
 **Strengths**
 
 - It doesn't throw chips away with silly bluffs, and it plays a solid starting-hand chart.
-- It wins its share of games that end early (38% of those), because when it does hit a big hand,
-  it gets paid.
+- **It wins the most of the games that end early (46%).** When it does hit a big hand, the others
+  pay it off, and it often knocks both out.
+- It takes chips from the challenger: about +62 per game.
 
 **Weak spots**
 
 - **It is easy to read.** When it bets, it almost always has a pair or better, so opponents can fold
   cheaply. When it checks, it is usually weak, so opponents bet and take the pot.
-- **It calls too much.** It pays off bets in many hands it ends up losing, and that is where its
-  chips go: about −173 per game to Apex.
-- **It doesn't protect a lead.** In 59 of the 186 games where its lead was already uncatchable, it
-  kept playing and lost.
+- **It calls too much.** It pays off bets in many hands it ends up losing. That is where its chips
+  go: about −148 per game to Apex.
+- **It doesn't protect a lead.** In 581 of the 2,068 games where its lead was already uncatchable
+  (28%), it kept playing and lost.
+- When a game runs the full 100 hands, it wins only 10% of them.
 
 ---
 
@@ -185,28 +192,31 @@ playing.
 **What it did in the games**
 
 - **It is the tightest before the flop.** It plays only 40% of hands. If nobody has raised, it
-  raises 36% of the time, limps 10%, and folds 48%. If someone has raised, it folds 63%.
-- **After the flop it bets the most:** 62% of the time when nobody has bet. 52% of those bets are
+  raises 37% of the time, limps 10%, and folds 48%. If someone has raised, it folds 63%.
+- **After the flop it bets the most:** 61% of the time when nobody has bet. 53% of those bets are
   made with no pair: these are steals. When someone bets, it folds 52%, calls 38%, and raises 10%.
-- **It wins the most showdowns:** 58.5%. When it goes all the way, it usually has the best hand.
-- **It gets ahead by the middle of the game.** At hand 50 it has the most chips in 46% of games.
-  Apex leads in 25% and texas-bot in 30%.
-- **It locks in the win.** In 419 games it reached a lead that could not be caught, typically around
-  hand 83. From then on it checked or folded 99.96% of the time, and **it lost none of those games**.
+- **It wins the most showdowns:** 58%. When it goes all the way, it usually has the best hand.
+- **It gets ahead by the middle of the game.** At hand 50 it has the most chips in 45% of games;
+  Apex leads in 24% and texas-bot in 31%.
+- **It locks in the win.** In 4,158 games it reached a lead that could not be caught, typically
+  around hand 82. From then on it only checked or folded, and **it lost none of those games**.
+- Decisions take less than 1 ms on average (the slowest took 0.03 s).
 
 **Strengths**
 
 - It plays the actual goal (first place at hand 100), not chips. In games that go the full 100
-  hands, it wins 60% of them.
+  hands, it wins 59%.
+- **Heads-up it holds on**: it keeps 90% of its leads against Apex and 85% against texas-bot.
 - It steals many small pots after the flop, and it wins most of its showdowns.
 
 **Weak spots**
 
-- **All or nothing.** It loses all its chips in 43% of games and finishes a clear second in only 76
-  of 1,002. Its average chip result is slightly negative (−23 per game), even though it wins the
-  most games.
-- It wins only 19% of the games that end early. It is the first bot knocked out in 33% of games
-  (texas-bot 38%, Apex 26%), and once it is out, the game is decided between the other two.
+- **All or nothing.** It loses all its chips in 44% of games and finishes a clear second in only
+  760 of 10,002. Its average chip result is negative (−56 per game), even though it wins the most
+  games.
+- It is the first bot knocked out slightly more often than the others (35% of games; texas-bot 34%,
+  Apex 26%), and it wins only 14% of the games that end early.
+- texas-bot takes chips from it (about −62 per game).
 
 ---
 
@@ -214,33 +224,36 @@ playing.
 
 | Pair | Who finishes ahead more often | Who wins the chips between them |
 |---|---|---|
-| Apex vs texas-bot | Apex, 65% of games | Apex, about +173 per game |
-| Apex vs the challenger | the challenger, 58% | about even (Apex +18 per game) |
-| The challenger vs texas-bot | the challenger, 58% | about even (texas-bot +5 per game) |
+| Apex vs texas-bot | Apex, 61% of games | Apex, about +148 per game |
+| Apex vs the challenger | the challenger, 58% | about even (the challenger +6 per game) |
+| The challenger vs texas-bot | the challenger, 56% | texas-bot, about +62 per game |
 
-**After the first knock-out, two bots play heads-up, and that is where most games are decided:**
+**After the first knock-out, two bots play heads-up, and that is where most games are decided.**
 
 | Heads-up ending (who is left) | How often | Who wins it | The leader at the start went on to win |
 |---|---|---|---|
-| Apex vs the challenger (texas-bot out first) | 37% of games | the challenger 79%, Apex 21% | Apex 50 of 106, the challenger 242 of 269 |
-| Apex vs texas-bot (the challenger out first) | 33% | Apex 76%, texas-bot 24% | Apex 126 of 131, texas-bot 73 of 200 |
-| texas-bot vs the challenger (Apex out first) | 25% | the challenger 66%, texas-bot 34% | texas-bot 66 of 104, the challenger 131 of 151 |
+| Apex vs the challenger (texas-bot out first) | 34% of games | the challenger 79%, Apex 21% | Apex 43% (455 of 1,047), the challenger 90% (2,110 of 2,354) |
+| Apex vs texas-bot (the challenger out first) | 35% | Apex 71%, texas-bot 29% | Apex 91% (1,168 of 1,283), texas-bot 41% (920 of 2,228) |
+| texas-bot vs the challenger (Apex out first) | 26% | the challenger 67%, texas-bot 33% | texas-bot 64% (627 of 977), the challenger 85% (1,419 of 1,664) |
 
-The challenger holds on to its heads-up leads (86% to 90%). Apex holds on to its leads against
-texas-bot (96%) but **not against the challenger (47%)**. Apex's heads-up play against the
-challenger is the single biggest thing between Apex and more wins.
+The challenger holds on to its heads-up leads (85% to 90%). Apex holds on to its leads against
+texas-bot (91%) but **not against the challenger (43%)**.
 
-It works a bit like rock-paper-scissors with a twist:
+**How games end.** 27% of games end early because one bot wins every chip. texas-bot wins 46% of
+those, Apex 40%, and the challenger 14%. The other 73% run the full 100 hands. Of those, the
+challenger wins 59%, Apex 31%, and texas-bot 10%.
 
-- **Apex beats texas-bot** on chips because texas-bot is readable and calls too much.
-- **The challenger beats both on wins**, not by winning more chips, but by getting ahead early and
-  then refusing to give the lead back.
-- **Many games are decided by a bust-out.** 28% of games end early. When that happens, Apex (43%)
-  and texas-bot (38%) win most of them. When the game runs the full 100 hands (72%), the challenger
-  wins 60%.
+So it works a bit like rock-paper-scissors with a twist:
 
-Seat matters a little but evenly: every bot sat in every seat equally often with the same cards, so
-the comparison is fair.
+- **Apex beats texas-bot**, in chips and in heads-up endings, because texas-bot is readable and calls
+  too much.
+- **The challenger beats Apex** in the heads-up endings and in the long games, by getting ahead
+  early, holding its leads, and refusing to give a safe lead back.
+- **texas-bot takes chips from the challenger** and wins many of the games that end early, when its
+  big hands get paid.
+
+Seat makes little difference (each bot's win rate is within about 3 points in every seat). Every
+bot sat in every seat equally often with the same cards, so the comparison is fair.
 
 ---
 
@@ -248,7 +261,8 @@ the comparison is fair.
 
 - [Games told in plain English](games-in-english/README.md): selected real-server games, hand by hand
   ("Apex raises to 60, texas-bot calls...").
-- Any game, as a story: `python -m harness.story results/live-1k 17` (game 17 of the live run).
+- Any game, as a story: `.venv/bin/python -m harness.story results/live-1k 17` (game 17 of the live
+  run) or `.venv/bin/python -m harness.story results/offline-10k 5000`.
 
 ---
 
@@ -258,7 +272,7 @@ the comparison is fair.
 |---|---|
 | **Hand** | One deal of cards, from the blinds to the pot being paid. A game has up to 100 hands. |
 | **Dealer / button** | The player who acts last after the flop. The role moves one seat each hand. |
-| **Small blind / big blind** | Forced bets of 10 and 20 posted before the cards, by the two players after the dealer. |
+| **Small blind / big blind** | Forced bets of 10 and 20 posted before the cards, by the two players after the dealer. With only two players left, the dealer posts the small blind. |
 | **Before the flop (preflop)** | Betting after each player gets 2 private cards. |
 | **Flop / turn / river** | 3, then 1, then 1 shared cards placed face up, each followed by a round of betting. |
 | **Check** | Pass without betting (only allowed when nobody has bet). |
@@ -269,7 +283,8 @@ the comparison is fair.
 | **All-in** | Put every remaining chip in. |
 | **Showdown** | After the last betting round, the remaining players show their cards; the best 5-card hand wins. |
 | **Pot** | All chips bet in the hand. |
-| **Side pot** | When a player is all-in for less, the extra chips others bet form a separate pot they can't win. |
+| **Side pot** | When a player is all-in for less, the extra chips others bet form a separate pot that player can't win. |
+| **Heads-up** | Only two players left in the game. |
 | **Bluff** | Betting with a weak hand so that better hands fold. |
 | **Steal** | A bet, often small, that wins because everyone else folds. |
 | **Pot odds / price** | What a call costs compared with what you can win. A call of 50 into a pot of 150 needs to win 25% of the time. |

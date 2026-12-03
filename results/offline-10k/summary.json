@@ -1,0 +1,188 @@
+{
+ "games": 10002,
+ "deck_seeds": 1667,
+ "bots": {
+  "apex": {
+   "win_rate": 0.3345330933813237,
+   "win_rate_ci95": 0.009253316656476976,
+   "wins": 3346.0,
+   "net_chips_per_game": 141.78054389122175,
+   "net_chips_ci95": 20.601713827112857,
+   "busted": 0.3718256348730254,
+   "mean_place": 1.96625674865027,
+   "places": {
+    "1.0": 3345,
+    "1.5": 2,
+    "2.0": 2810,
+    "2.5": 1673,
+    "3.0": 2172
+   },
+   "win_rate_by_seat": {
+    "seat1": 0.3186862627474505,
+    "seat2": 0.3402819436112777,
+    "seat3": 0.34463107378524294
+   },
+   "decisions": 1124802,
+   "ms_per_decision": 12.197292767971597,
+   "ms_max": 105.4,
+   "illegal": 0,
+   "timeouts": 0,
+   "no_response": 0,
+   "crashes": 0,
+   "fallback_after_reject": 0
+  },
+  "texas": {
+   "win_rate": 0.19586082783443312,
+   "win_rate_ci95": 0.007936620371102612,
+   "wins": 1959.0,
+   "net_chips_per_game": -85.50749850029995,
+   "net_chips_ci95": 19.438153298264872,
+   "busted": 0.4189162167566487,
+   "mean_place": 2.16871625674865,
+   "places": {
+    "1.0": 1958,
+    "1.5": 2,
+    "2.0": 3654,
+    "2.5": 1483,
+    "3.0": 2905
+   },
+   "win_rate_by_seat": {
+    "seat1": 0.1928614277144571,
+    "seat2": 0.1931613677264547,
+    "seat3": 0.20155968806238753
+   },
+   "decisions": 1174893,
+   "ms_per_decision": 48.55629040261543,
+   "ms_max": 447.7,
+   "illegal": 0,
+   "timeouts": 0,
+   "no_response": 0,
+   "crashes": 0,
+   "fallback_after_reject": 0
+  },
+  "challenger": {
+   "win_rate": 0.46960607878424315,
+   "win_rate_ci95": 0.00929091907470528,
+   "wins": 4697.0,
+   "net_chips_per_game": -56.273045390921816,
+   "net_chips_ci95": 17.27687757927536,
+   "busted": 0.4436112777444511,
+   "mean_place": 1.8650269946010798,
+   "places": {
+    "1.0": 4697,
+    "2.0": 760,
+    "2.5": 2396,
+    "3.0": 2149
+   },
+   "win_rate_by_seat": {
+    "seat1": 0.4667066586682663,
+    "seat2": 0.47030593881223753,
+    "seat3": 0.47180563887222554
+   },
+   "decisions": 1047586,
+   "ms_per_decision": 0.42999123699629394,
+   "ms_max": 32.4,
+   "illegal": 0,
+   "timeouts": 0,
+   "no_response": 0,
+   "crashes": 0,
+   "fallback_after_reject": 0
+  }
+ },
+ "head_to_head": {
+  "apex>texas": 0.6112777444511098,
+  "apex>challenger": 0.4224655068986203,
+  "challenger>texas": 0.5574385122975405
+ },
+ "hands_per_game": 87.91391721655668,
+ "ended_by_bust": 0.27754449110177964,
+ "went_to_100_hands": 0.7278544291141772,
+ "busted_first": {
+  "apex": 0.26479704059188164,
+  "texas": 0.34048190361927616,
+  "challenger": 0.3515296940611878
+ },
+ "style": {
+  "apex": {
+   "hands": 774296,
+   "vpip": 0.4857057249423993,
+   "pfr": 0.27278456817547814,
+   "postflop_aggression": 6.612482673360057,
+   "showdowns_per_hand": 0.06399361484496885,
+   "showdown_win": 0.53029263370333,
+   "pots_won_per_hand": 0.45637714775744675,
+   "chips_per_hand": 1.831455928998729
+  },
+  "texas": {
+   "hands": 687077,
+   "vpip": 0.4635448428633181,
+   "pfr": 0.32619342519106304,
+   "postflop_aggression": 0.8823066994050797,
+   "showdowns_per_hand": 0.10304667453575073,
+   "showdown_win": 0.501588960607901,
+   "pots_won_per_hand": 0.4007294670029706,
+   "chips_per_hand": -1.244760048728163
+  },
+  "challenger": {
+   "hands": 687105,
+   "vpip": 0.39953427787601603,
+   "pfr": 0.23550403504558984,
+   "postflop_aggression": 4.197436201780415,
+   "showdowns_per_hand": 0.08133691357216145,
+   "showdown_win": 0.5812800830246748,
+   "pots_won_per_hand": 0.374200449712926,
+   "chips_per_hand": -0.8191513669672029
+  }
+ },
+ "chip_flow": {
+  "apex>texas": 147.95120975804838,
+  "apex>challenger": -6.170665866826635,
+  "challenger>texas": -62.44371125774845
+ },
+ "biggest_pots": [
+  {
+   "pot": 3000,
+   "game": 9803,
+   "hand": 61,
+   "won": {
+    "texas": 1500,
+    "apex": 1500
+   }
+  },
+  {
+   "pot": 3000,
+   "game": 2337,
+   "hand": 24,
+   "won": {
+    "texas": 1500,
+    "apex": 1500
+   }
+  },
+  {
+   "pot": 2998,
+   "game": 9655,
+   "hand": 99,
+   "won": {
+    "apex": 1499,
+    "texas": 1499
+   }
+  },
+  {
+   "pot": 2998,
+   "game": 5090,
+   "hand": 95,
+   "won": {
+    "apex": 2998
+   }
+  },
+  {
+   "pot": 2998,
+   "game": 4571,
+   "hand": 97,
+   "won": {
+    "apex": 2998
+   }
+  }
+ ],
+ "seconds_per_game": 7.279403119376124
+}

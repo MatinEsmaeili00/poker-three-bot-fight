@@ -1,4 +1,4 @@
-# Results: live-1k
+# Real server: 1,002 games
 
 1,002 games (167 different card deals, each played 6 times so every bot sits in every seat with the same cards). 3 players, 1,000 chips each, blinds 10/20, up to 100 hands; most chips at the end wins.
 
@@ -16,7 +16,7 @@ How each bot plays, in plain English: [HOW_THEY_PLAY.md](../../HOW_THEY_PLAY.md)
 | **Apex** | **31.9%** ± 2.9 | 320 | +119 ± 63 | 38.2% | 1.98 |
 | **texas-bot** | **19.6%** ± 2.3 | 196 | -110 ± 59 | 44.7% | 2.18 |
 
-*How to read this: "Win rate" is the share of games the bot finished with the most chips. "± 3.2" means we are 95% sure the true rate is within 3.2 points of the number shown. "Net chips" is the average gain or loss per game (each bot starts with 1,000). "Busted" is how often it lost all its chips. "Mean place" is 1 for first, 3 for last.*
+*How to read this: "Win rate" is the share of games the bot finished with the most chips. "± 3.1" means we are 95% sure the true rate is within 3.1 points of the number shown. "Net chips" is the average gain or loss per game (each bot starts with 1,000). "Busted" is how often it lost all its chips. "Mean place" is 1 for first, 3 for last.*
 
 Head to head (share of games finishing with more chips than the other):
 

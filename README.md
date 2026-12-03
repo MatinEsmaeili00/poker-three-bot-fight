@@ -19,42 +19,43 @@ None of these repositories was changed. This repository only downloads them and 
 |---|---|
 | **[How the three bots play](HOW_THEY_PLAY.md)** | Each bot's idea, how it makes a decision, its habits, strengths and weak spots, and how they match up. Plus a glossary of poker words. |
 | **[Games told in plain English](games-in-english/README.md)** | Real games from the real server, hand by hand: everyone's cards, every bet, who won each pot and why. |
+| [Results: 10,002 games offline](results/offline-10k/summary.md) | The big run: win rates to within 1 point, chips, head to head, how each bot plays. |
 | [Results: 1,002 games on the real server](results/live-1k/summary.md) | Win rates, chips, and how each bot plays, with a plain-English summary on top. |
 | [Results: 1,002 games offline](results/offline-1k/summary.md) | The same deals offline. [Side by side with the real server](results/live-vs-offline-1k.md). |
 | [Online and offline give the same games](results/verify/README.md) | The check that the fast offline version plays exactly like the real server. |
-| [Live progress](results/progress.md) | Updated automatically every 10 minutes while games are running. |
 
-## What we found so far (1,002 games on the real server, 1,002 offline)
+## What we found (10,002 games offline, 1,002 on the real server)
 
-| Bot | Games won, real server | Games won, offline | Chips per game, real server |
+| Bot | Games won, 10,002 offline | Games won, 1,002 real server | Chips per game (10,002) |
 |---|---|---|---|
-| **The challenger** | **48.5%** | **48.5%** | −9 |
-| Apex | 31.9% | 34.4% | **+119** |
-| texas-bot | 19.6% | 17.1% | −110 |
+| **The challenger** | **47.0%** ± 0.9 | **48.5%** ± 3.1 | −56 |
+| Apex | 33.5% ± 0.9 | 31.9% ± 2.9 | **+142** |
+| texas-bot | 19.6% ± 0.8 | 19.6% ± 2.3 | −86 |
 
-**The challenger wins the most games, Apex is second, and texas-bot third,** both on the real
-server and offline. A bot no better than the others would win 1 game in 3. These differences are far
-bigger than luck.
+**The challenger wins the most games, Apex is second, and texas-bot third,** in every run: offline
+and on the real server, after 1,000 games and after 10,000. A bot no better than the others would
+win 1 game in 3. These differences are far bigger than luck (the ± is the 95% uncertainty range).
 
-**But Apex wins the most chips.** Apex averages more than +100 chips per game, while the challenger is
-about even and texas-bot loses. Most of Apex's chips come from texas-bot. This sounds like a contradiction, but only
-first place counts:
+**But Apex wins the most chips:** +142 per game. It takes about 148 per game from texas-bot and is
+about even with the challenger, while the challenger and texas-bot both lose chips on average. This
+sounds like a contradiction, but only first place counts:
 
 - **The challenger gets ahead by the middle of the game, then freezes.** Once it has more chips
   than the other two combined, plus every blind still to come, nobody can catch it, and from then on
-  it only checks or folds. It reached such a lead in 419 games and lost none of them.
-- **Apex earns its chips in big pots,** often by knocking texas-bot out. It wins the most of the games
-  that end early (43%). But it falls behind in the middle of many games, and it keeps playing even
-  when it is safely ahead: it lost 11 games after reaching a lead that could not be caught.
-- **Most games are decided heads-up between Apex and the challenger.** texas-bot is usually the
-  first one knocked out (37% of games), and in the heads-up that follows, the challenger wins 79%.
-  Even when Apex starts it with more chips, Apex wins only about half. Against texas-bot heads-up,
-  Apex wins 76%. This is the biggest thing standing between Apex and more wins.
+  it only checks or folds. It reached such a lead in 4,158 of the 10,002 games and lost none of them.
+- **Apex earns its chips in big pots,** often by knocking texas-bot out. It wins 40% of the games
+  that end early (texas-bot wins 46% of those). But it falls behind in the middle of many games, and
+  it keeps playing even when it is safely ahead: it lost 92 games after reaching a lead that could
+  not be caught.
+- **Apex loses the heads-up endings against the challenger.** In a third of games texas-bot is
+  knocked out first, and in the heads-up that follows, the challenger wins 79%. Even when Apex starts
+  it with more chips, Apex wins only 43%. Against texas-bot heads-up, Apex wins 71% and keeps 91% of
+  its leads. This is the biggest thing standing between Apex and more wins.
 - **texas-bot is easy to read.** It only bets with a real hand and calls bets very often, so Apex
   can fold cheaply when texas-bot bets and keep betting when it checks.
 
-None of the three bots ever made an illegal move, ran out of time, or crashed (about 332,000
-decisions).
+None of the three bots ever made an illegal move, ran out of time, or crashed: about 3.3 million
+decisions offline and 330,935 on the real server.
 
 ## Is the fast offline version the same as the real server?
 
@@ -86,8 +87,8 @@ numbers in texas-bot's README come from a slightly different game.
 | 4. Live setup: the real server program and each bot's real program | done |
 | 5. Online and offline give the same games | done: 300 of 300 identical |
 | 6. 1,000 games | **done**: 1,002 on the real server (0 failures) and 1,002 offline, same cards |
-| 7. 10,000 games | offline running |
-| 8. Plain-English pages | [how they play](HOW_THEY_PLAY.md) and [game stories](games-in-english/README.md) done (from the 1,002 real-server games) |
+| 7. 10,000 games | **done**: 10,002 offline (verified identical to the real server) |
+| 8. Plain-English pages | **done**: [how they play](HOW_THEY_PLAY.md) (10,002 games) and [game stories](games-in-english/README.md) (real server) |
 
 ## What is recorded, and how to read it
 

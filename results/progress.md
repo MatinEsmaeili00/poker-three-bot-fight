@@ -1,8 +1,3 @@
-# Progress (updated automatically every 10 minutes)
+# Progress
 
-Last update: 2026-12-03 00:31 CST
-
-| Run | Progress |
-|---|---|
-| live-1k (real server, 16 tables) | 1002 / 1002 games finished;  |
-| offline-10k | 9900/10002 games  1.6/s  eta 62s |
+All runs are finished: 1,002 games on the real server, 1,002 and 10,002 offline. See the [README](../README.md).

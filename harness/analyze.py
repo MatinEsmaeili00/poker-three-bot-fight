@@ -218,8 +218,9 @@ def to_markdown(s, title):
         nci = f" ± {r['net_chips_ci95']:.0f}" if r["net_chips_ci95"] is not None else ""
         L.append(f"| **{LABEL[b]}** | **{pct(r['win_rate'])}**{ci} | {r['wins']:g} | {r['net_chips_per_game']:+.0f}{nci} | "
                  f"{pct(r['busted'])} | {r['mean_place']:.2f} |")
+    ex = s["bots"][order[0]]["win_rate_ci95"] or 0
     L += ["", "*How to read this: \"Win rate\" is the share of games the bot finished with the most chips. "
-          "\"± 3.2\" means we are 95% sure the true rate is within 3.2 points of the number shown. "
+          f"\"± {100 * ex:.1f}\" means we are 95% sure the true rate is within {100 * ex:.1f} points of the number shown. "
           "\"Net chips\" is the average gain or loss per game (each bot starts with 1,000). "
           "\"Busted\" is how often it lost all its chips. \"Mean place\" is 1 for first, 3 for last.*",
           "", "Head to head (share of games finishing with more chips than the other):", "",
