@@ -1,0 +1,11 @@
+{
+ "games_compared": 60,
+ "identical": 60,
+ "hands": 466,
+ "actions": 2235,
+ "timeouts": 3,
+ "rejected_then_fallback": 168,
+ "all_in_hands": 187,
+ "side_pot_hands": 11,
+ "different": {}
+}

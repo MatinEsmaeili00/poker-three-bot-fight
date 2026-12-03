@@ -19,6 +19,15 @@ STYLES = {  # fold, all-in, raise, bad (illegal), silent (no answer -> server ti
     "s1": (0.20, 0.06, 0.20, 0.03, 0.004),
     "s2": (0.10, 0.10, 0.30, 0.03, 0.004),
     "s3": (0.30, 0.03, 0.12, 0.03, 0.004),
+    # calmer trio: long games (all streets, up to 100 hands) and more silent turns
+    "s4": (0.25, 0.008, 0.15, 0.03, 0.008),
+    "s5": (0.12, 0.015, 0.25, 0.03, 0.008),
+    "s6": (0.35, 0.005, 0.10, 0.03, 0.008),
+    # price-aware trio: usually folds to bets over a quarter of its stack, so games run to the
+    # 100-hand limit and through heads-up endings (7th value = chance of folding to such a bet)
+    "s7": (0.15, 0.004, 0.15, 0.03, 0.006, 0.85),
+    "s8": (0.10, 0.006, 0.20, 0.03, 0.006, 0.75),
+    "s9": (0.25, 0.002, 0.10, 0.03, 0.006, 0.90),
 }
 
 
@@ -36,13 +45,15 @@ def signature(state, me):
 def decide(state, me):
     """The scripted choice: an action dict, or None to stay silent."""
     p = next(x for x in state["players"] if x["id"] == me)
-    fold, allin, raise_, bad, silent = STYLES[me]
+    fold, allin, raise_, bad, silent, fold_big = (STYLES[me] + (0.0,))[:6]
     cards = "".join(c["label"] for c in p["hole_cards"])
     r = _u(me, signature(state, me), cards)
     to_call = state["current_bet"] - p["bet"]
     top = p["bet"] + p["stack"]
     if r < silent:
         return None
+    if fold_big and to_call > p["stack"] / 4 and _u("big", me, signature(state, me), cards) < fold_big:
+        return {"action": "fold"}
     r = (r - silent) / (1 - silent)
     if r < bad:
         if to_call > 0:

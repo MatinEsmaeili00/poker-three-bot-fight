@@ -1,0 +1,10 @@
+{
+ "games": 120,
+ "seed_base": 700,
+ "lineup": [
+  "s7",
+  "s8",
+  "s9"
+ ],
+ "tables": 16
+}

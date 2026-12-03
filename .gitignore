@@ -7,3 +7,5 @@ __pycache__/
 .pytest_cache/
 # raw per-process logs of live runs (compact game records are committed under results/)
 runs/
+# per-game files of live runs (resume state); the same records are packed into games-*.jsonl.gz
+done/

@@ -22,8 +22,8 @@ their code exactly as shipped.
 | 2. Offline engine is the server's current code | **done**: identical files (below) |
 | 3. Offline arena + bot adapters | **done**: `harness/arena.py`, `harness/bots.py` (60-game smoke test: 0 illegal, 0 timeouts) |
 | 4. Live harness (real server, real bot clients) | **done**: `harness/live/` (2-game smoke test replays identically offline) |
-| 5. Same seeds online and offline give the same games | in progress |
-| 6. 1,000 games | to do |
+| 5. Same seeds online and offline give the same games | **done**: 300 of 300 test games identical, 6,325 hands ([report](results/verify/README.md)) |
+| 6. 1,000 games | running (live on the real server + offline, same seeds) |
 | 7. 10,000 games | to do |
 
 ## Is the offline engine the same as the online server, and current?
