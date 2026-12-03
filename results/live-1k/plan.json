@@ -1,0 +1,10 @@
+{
+ "games": 1002,
+ "seed_base": 1,
+ "lineup": [
+  "apex",
+  "texas",
+  "challenger"
+ ],
+ "tables": 16
+}

@@ -1,0 +1,37 @@
+{
+ "games": 1002,
+ "seed_base": 1,
+ "orders": [
+  [
+   "apex",
+   "texas",
+   "challenger"
+  ],
+  [
+   "apex",
+   "challenger",
+   "texas"
+  ],
+  [
+   "texas",
+   "apex",
+   "challenger"
+  ],
+  [
+   "texas",
+   "challenger",
+   "apex"
+  ],
+  [
+   "challenger",
+   "apex",
+   "texas"
+  ],
+  [
+   "challenger",
+   "texas",
+   "apex"
+  ]
+ ],
+ "workers": 12
+}

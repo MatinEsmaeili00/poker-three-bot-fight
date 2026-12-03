@@ -1,0 +1,178 @@
+{
+ "games": 1002,
+ "deck_seeds": 167,
+ "bots": {
+  "apex": {
+   "win_rate": 0.344311377245509,
+   "win_rate_ci95": 0.030412158147536127,
+   "wins": 345.0,
+   "net_chips_per_game": 190.81636726546907,
+   "net_chips_ci95": 69.2748130421916,
+   "busted": 0.35129740518962077,
+   "mean_place": 1.936626746506986,
+   "places": {
+    "1.0": 345,
+    "2.0": 294,
+    "2.5": 163,
+    "3.0": 200
+   },
+   "win_rate_by_seat": {
+    "seat1": 0.3413173652694611,
+    "seat2": 0.3473053892215569,
+    "seat3": 0.344311377245509
+   },
+   "decisions": 111856,
+   "ms_per_decision": 12.91430946931769,
+   "ms_max": 68.4,
+   "illegal": 0,
+   "timeouts": 0,
+   "no_response": 0,
+   "crashes": 0,
+   "fallback_after_reject": 0
+  },
+  "texas": {
+   "win_rate": 0.17065868263473055,
+   "win_rate_ci95": 0.023698803813394443,
+   "wins": 171.0,
+   "net_chips_per_game": -167.51397205588822,
+   "net_chips_ci95": 60.57502527834173,
+   "busted": 0.46506986027944114,
+   "mean_place": 2.2255489021956087,
+   "places": {
+    "1.0": 171,
+    "2.0": 346,
+    "2.5": 176,
+    "3.0": 309
+   },
+   "win_rate_by_seat": {
+    "seat1": 0.16766467065868262,
+    "seat2": 0.15269461077844312,
+    "seat3": 0.19161676646706588
+   },
+   "decisions": 114672,
+   "ms_per_decision": 51.67699961629697,
+   "ms_max": 361.2,
+   "illegal": 0,
+   "timeouts": 0,
+   "no_response": 0,
+   "crashes": 0,
+   "fallback_after_reject": 0
+  },
+  "challenger": {
+   "win_rate": 0.48502994011976047,
+   "win_rate_ci95": 0.03161469223410218,
+   "wins": 486.0,
+   "net_chips_per_game": -23.302395209580837,
+   "net_chips_ci95": 57.866165442805,
+   "busted": 0.4311377245508982,
+   "mean_place": 1.8378243512974053,
+   "places": {
+    "1.0": 486,
+    "2.0": 76,
+    "2.5": 233,
+    "3.0": 207
+   },
+   "win_rate_by_seat": {
+    "seat1": 0.5089820359281437,
+    "seat2": 0.4940119760479042,
+    "seat3": 0.45209580838323354
+   },
+   "decisions": 105489,
+   "ms_per_decision": 0.4556712074244719,
+   "ms_max": 18.2,
+   "illegal": 0,
+   "timeouts": 0,
+   "no_response": 0,
+   "crashes": 0,
+   "fallback_after_reject": 0
+  }
+ },
+ "head_to_head": {
+  "apex>texas": 0.6472055888223552,
+  "apex>challenger": 0.4161676646706587,
+  "challenger>texas": 0.5783433133732535
+ },
+ "hands_per_game": 87.25748502994011,
+ "ended_by_bust": 0.28542914171656686,
+ "went_to_100_hands": 0.718562874251497,
+ "busted_first": {
+  "apex": 0.2559880239520958,
+  "texas": 0.37524950099800397,
+  "challenger": 0.33083832335329344
+ },
+ "style": {
+  "apex": {
+   "hands": 77714,
+   "vpip": 0.4837609697094475,
+   "pfr": 0.272126000463237,
+   "postflop_aggression": 6.344160583941606,
+   "showdowns_per_hand": 0.061288828267750985,
+   "showdown_win": 0.5410455595213101,
+   "pots_won_per_hand": 0.4593638211905191,
+   "chips_per_hand": 2.460277427490542
+  },
+  "texas": {
+   "hands": 66933,
+   "vpip": 0.4648379723006589,
+   "pfr": 0.3283582089552239,
+   "postflop_aggression": 0.8754416961130742,
+   "showdowns_per_hand": 0.10214692304244544,
+   "showdown_win": 0.4866169372531812,
+   "pots_won_per_hand": 0.3964412173367397,
+   "chips_per_hand": -2.507716671895776
+  },
+  "challenger": {
+   "hands": 69210,
+   "vpip": 0.4009825169773154,
+   "pfr": 0.23385348938014738,
+   "postflop_aggression": 4.300260478332938,
+   "showdowns_per_hand": 0.07824013870827914,
+   "showdown_win": 0.5846722068328717,
+   "pots_won_per_hand": 0.372720705100419,
+   "chips_per_hand": -0.3373645426961422
+  }
+ },
+ "biggest_pots": [
+  {
+   "pot": 3000,
+   "game": 813,
+   "hand": 100,
+   "won": {
+    "apex": 3000
+   }
+  },
+  {
+   "pot": 2982,
+   "game": 882,
+   "hand": 89,
+   "won": {
+    "challenger": 2982
+   }
+  },
+  {
+   "pot": 2976,
+   "game": 547,
+   "hand": 15,
+   "won": {
+    "texas": 2976
+   }
+  },
+  {
+   "pot": 2974,
+   "game": 695,
+   "hand": 100,
+   "won": {
+    "challenger": 2974
+   }
+  },
+  {
+   "pot": 2970,
+   "game": 841,
+   "hand": 72,
+   "won": {
+    "texas": 2970
+   }
+  }
+ ],
+ "seconds_per_game": 7.574271457085828
+}
