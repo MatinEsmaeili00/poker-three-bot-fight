@@ -177,11 +177,39 @@ def pct(x):
     return f"{100 * x:.1f}%"
 
 
+START = {"apex": "Apex", "texas": "texas-bot", "challenger": "The challenger"}
+MID = {"apex": "Apex", "texas": "texas-bot", "challenger": "the challenger"}
+
+
+def plain_words(s, order):
+    """A paragraph that says what the tables say."""
+    b = s["bots"]
+    first, second, third = order
+    chips = sorted(BOTS, key=lambda x: -b[x]["net_chips_per_game"])
+    sep = all(b[x]["win_rate"] - b[x]["win_rate_ci95"] > b[y]["win_rate"] + b[y]["win_rate_ci95"]
+              for x, y in ((first, second), (second, third)) if b[x]["win_rate_ci95"] and b[y]["win_rate_ci95"])
+    txt = (f"**{START[first]} won the most games: {b[first]['wins']:g} of {s['games']:,} ({pct(b[first]['win_rate'])}).** "
+           f"{START[second]} won {pct(b[second]['win_rate'])} and {MID[third]} {pct(b[third]['win_rate'])}. "
+           f"With three players, a bot that is no better than the others would win about 1 game in 3 (33.3%). ")
+    if sep:
+        txt += "The ranking is clear: the uncertainty ranges (±) of the three bots do not overlap, so it is not luck. "
+    txt += (f"In chips, {MID[chips[0]]} did best ({b[chips[0]]['net_chips_per_game']:+.0f} chips per game on average) and "
+            f"{MID[chips[-1]]} worst ({b[chips[-1]]['net_chips_per_game']:+.0f}). "
+            f"Winning chips and winning games are not the same thing: only first place counts, so a bot can win "
+            f"many games with a small, protected lead and lose chips in the games it loses. "
+            f"{s['went_to_100_hands'] * 100:.0f}% of games went the full 100 hands; the rest ended early because one "
+            f"bot won every chip.")
+    return txt
+
+
 def to_markdown(s, title):
     L = [f"# {title}", "",
-         f"{s['games']:,} games ({s['deck_seeds']:,} deck seeds × 6 seatings). 3 players, 1,000 chips each, "
-         f"blinds 10/20, up to 100 hands; most chips at the end wins.", ""]
+         f"{s['games']:,} games ({s['deck_seeds']:,} different card deals, each played 6 times so every bot sits in "
+         f"every seat with the same cards). 3 players, 1,000 chips each, blinds 10/20, up to 100 hands; "
+         f"most chips at the end wins.", ""]
     order = sorted(BOTS, key=lambda b: -s["bots"][b]["win_rate"])
+    L += ["## What this means", "", plain_words(s, order), "",
+          "How each bot plays, in plain English: [HOW_THEY_PLAY.md](../../HOW_THEY_PLAY.md).", "", "## The numbers", ""]
     L += ["| Bot | Win rate (95% CI) | Wins | Net chips / game (95% CI) | Busted | Mean place |",
           "|---|---|---|---|---|---|"]
     for b in order:
@@ -190,7 +218,11 @@ def to_markdown(s, title):
         nci = f" ± {r['net_chips_ci95']:.0f}" if r["net_chips_ci95"] is not None else ""
         L.append(f"| **{LABEL[b]}** | **{pct(r['win_rate'])}**{ci} | {r['wins']:g} | {r['net_chips_per_game']:+.0f}{nci} | "
                  f"{pct(r['busted'])} | {r['mean_place']:.2f} |")
-    L += ["", "Head to head (share of games finishing with more chips than the other):", "",
+    L += ["", "*How to read this: \"Win rate\" is the share of games the bot finished with the most chips. "
+          "\"± 3.2\" means we are 95% sure the true rate is within 3.2 points of the number shown. "
+          "\"Net chips\" is the average gain or loss per game (each bot starts with 1,000). "
+          "\"Busted\" is how often it lost all its chips. \"Mean place\" is 1 for first, 3 for last.*",
+          "", "Head to head (share of games finishing with more chips than the other):", "",
           "| Pair | First ahead |", "|---|---|"]
     for k, v in s["head_to_head"].items():
         a, b = k.split(">")
@@ -209,6 +241,9 @@ def to_markdown(s, title):
         r = s["bots"][b]["win_rate_by_seat"]
         L.append(f"| {LABEL[b]} | {pct(r['seat1'])} | {pct(r['seat2'])} | {pct(r['seat3'])} | {pct(s['busted_first'][b])} |")
     L += ["", "How they play (per hand dealt):", "",
+          "*VPIP = how often it puts chips in before the flop by choice. PFR = how often it raises before the flop. "
+          "\"Postflop raises per call\" above 1 means it bets and raises more than it calls. \"Showdowns\" = how "
+          "often the hand goes to the end and cards are shown.*", "",
           "| Bot | VPIP | PFR | Postflop raises per call | Showdowns | Showdowns won | Chips / hand |",
           "|---|---|---|---|---|---|---|"]
     for b in order:
@@ -216,6 +251,8 @@ def to_markdown(s, title):
         L.append(f"| {LABEL[b]} | {pct(t['vpip'])} | {pct(t['pfr'])} | {t['postflop_aggression']:.2f} | "
                  f"{pct(t['showdowns_per_hand'])} | {pct(t['showdown_win'])} | {t['chips_per_hand']:+.1f} |")
     L += ["", "Rules and speed (the server allows 5 s per action):", "",
+          "*Illegal = moves the server refused. Timeouts = the bot was too slow and the server acted for it. "
+          "Crashes = the bot program stopped. Zeros everywhere mean every bot followed the rules.*", "",
           "| Bot | Decisions | Mean ms | Max ms | Illegal | Timeouts | No answer | Crashes |",
           "|---|---|---|---|---|---|---|---|"]
     for b in order:
