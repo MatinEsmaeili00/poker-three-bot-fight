@@ -34,12 +34,34 @@ Reproduce: `python -m harness.live.run_live --games 120 --lineup s7,s8,s9 --seed
 `python -m harness.run_offline --games 120 --lineup s7,s8,s9 --seed-base 700 --out Y`,
 `python -m harness.verify same-games X Y`.
 
-## 3. Real bots: every live game replays exactly on the offline engine
+## 3. Real bots: 1,002 games on the real server
 
-`python -m harness.verify replay results/live-1k`: each live game of the three real bots is replayed
-through the offline engine with the same deck seed. It must deal the same hole cards and boards,
-accept every action the server accepted, and pay the same pots. Result: see the live run's
-`replay-check.json`.
+The three real bots played 1,002 games on the real server (each bot its own program, 16 tables at
+once) with the same deals and seatings as the 1,002 offline games.
+
+**Every live game replays exactly on the offline engine.** `python -m harness.verify replay results/live-1k`
+replays each live game through the offline engine with the same deck seed: same hole cards, same
+boards, every action the server accepted is accepted offline, same pots, same chips after every hand.
+1,002 of 1,002 games, 87,074 hands, 330,935 actions ([`../live-1k/replay-check.json`](../live-1k/replay-check.json)).
+
+**The bots saw every table state.** On a real server a very fast bot could act before a broadcast
+reaches everyone, so others might miss a step. We checked 200 live games: the observer, who gets
+each broadcast last, received all 87,053 table states the server produced. None were skipped.
+
+**The results agree** ([`../live-vs-offline-1k.md`](../live-vs-offline-1k.md)). The bots choose
+randomly (timed simulations, their own seeds), so single games differ, but the totals match within
+chance:
+
+| Bot | Win rate on the real server | Win rate offline | Difference (95% range) |
+|---|---|---|---|
+| The challenger | 48.5% | 48.5% | +0.0 ± 3.3 points |
+| Apex | 31.9% | 34.4% | −2.5 ± 3.2 points |
+| texas-bot | 19.6% | 17.1% | +2.5 ± 2.7 points |
+
+How they play matches to within about a point: for example, VPIP 48.9% live vs 48.4% offline for
+Apex, 46.8% vs 46.5% for texas-bot, 40.2% vs 40.1% for the challenger.
+
+Rule problems on the real server: 0 illegal actions, 0 timeouts, 0 crashes, 0 failed games.
 
 ## How the live server is run
 

@@ -1,0 +1,126 @@
+{
+ "habits": {
+  "apex": {
+   "hands": 77062,
+   "open_raise": 0.48068980508658793,
+   "limp": 0.24225297683742725,
+   "fold_unopened": 0.2564065405888462,
+   "fold_to_preflop_raise": 0.6409651920676744,
+   "call_preflop_raise": 0.30606018582720845,
+   "reraise_preflop": 0.052974622105117185,
+   "bet_when_checked_to": 0.5694364916298966,
+   "fold_to_bet": 0.7141521197007481,
+   "call_bet": 0.2108790523690773,
+   "raise_bet": 0.07496882793017456,
+   "postflop_bets_with_nothing": 0.4389411237967316,
+   "postflop_bets_with_pair": 0.36640922319229907,
+   "postflop_bets_with_strong": 0.19464965301096934,
+   "all_in_per_100_hands": 1.0653759310684903,
+   "all_in_won": 0.5334957369062119,
+   "showdown_per_100_hands": 6.3221821390568635,
+   "showdown_won": 0.5231937602627258,
+   "won_without_showdown_per_100_hands": 42.70198022371597,
+   "hands_with_safe_lead": 4556,
+   "passive_with_safe_lead": 0.4594211458948612
+  },
+  "texas": {
+   "hands": 67426,
+   "open_raise": 0.4694941808415398,
+   "limp": 0.00047000895255147715,
+   "fold_unopened": 0.4339749328558639,
+   "fold_to_preflop_raise": 0.405995163376638,
+   "call_preflop_raise": 0.5278105843315899,
+   "reraise_preflop": 0.06619425229177212,
+   "bet_when_checked_to": 0.26596630581000574,
+   "fold_to_bet": 0.4782772063313137,
+   "call_bet": 0.4842891362547555,
+   "raise_bet": 0.03743365741393077,
+   "postflop_bets_with_nothing": 0.12723876497088232,
+   "postflop_bets_with_pair": 0.4440171409735194,
+   "postflop_bets_with_strong": 0.42874409405559827,
+   "all_in_per_100_hands": 1.42674932518613,
+   "all_in_won": 0.5343035343035343,
+   "showdown_per_100_hands": 10.1800492391659,
+   "showdown_won": 0.5023310023310024,
+   "won_without_showdown_per_100_hands": 34.73734167828434,
+   "hands_with_safe_lead": 3001,
+   "passive_with_safe_lead": 0.5223553230976885
+  },
+  "challenger": {
+   "hands": 67631,
+   "open_raise": 0.36790293603721114,
+   "limp": 0.10198607043536043,
+   "fold_unopened": 0.4784534737774715,
+   "fold_to_preflop_raise": 0.628381803936028,
+   "call_preflop_raise": 0.3237313914366041,
+   "reraise_preflop": 0.047886804627367836,
+   "bet_when_checked_to": 0.6189529738243456,
+   "fold_to_bet": 0.5240278796771827,
+   "call_bet": 0.3754585473220836,
+   "raise_bet": 0.10051357300073367,
+   "postflop_bets_with_nothing": 0.5166183739560253,
+   "postflop_bets_with_pair": 0.33202658939832963,
+   "postflop_bets_with_strong": 0.15135503664564515,
+   "all_in_per_100_hands": 1.1858467270926054,
+   "all_in_won": 0.4600997506234414,
+   "showdown_per_100_hands": 7.907616329789594,
+   "showdown_won": 0.5809648466716529,
+   "won_without_showdown_per_100_hands": 32.88580680457187,
+   "hands_with_safe_lead": 8922,
+   "passive_with_safe_lead": 0.9996454738832428
+  }
+ },
+ "challenger_lock_ins": {
+  "wins_at_hand_100": 425,
+  "lead_locked": 408,
+  "median_lock_hand": 82
+ },
+ "apex_lock_ins": {
+  "wins_at_hand_100": 211,
+  "lead_locked": 194,
+  "median_lock_hand": 80
+ },
+ "texas_lock_ins": {
+  "wins_at_hand_100": 72,
+  "lead_locked": 66,
+  "median_lock_hand": 78
+ },
+ "heads_up_endings": {
+  "texas_vs_challenger": {
+   "games": 244,
+   "share_of_all_games": 0.2435129740518962,
+   "wins": {
+    "texas": 81.0,
+    "challenger": 163.0
+   },
+   "texas_led_at_start": 87,
+   "texas_won_when_leading": 54,
+   "challenger_led_at_start": 157,
+   "challenger_won_when_leading": 130
+  },
+  "apex_vs_challenger": {
+   "games": 362,
+   "share_of_all_games": 0.36127744510978044,
+   "wins": {
+    "apex": 62.0,
+    "challenger": 300.0
+   },
+   "apex_led_at_start": 107,
+   "apex_won_when_leading": 46,
+   "challenger_led_at_start": 255,
+   "challenger_won_when_leading": 239
+  },
+  "apex_vs_texas": {
+   "games": 352,
+   "share_of_all_games": 0.35129740518962077,
+   "wins": {
+    "apex": 246.0,
+    "texas": 106.0
+   },
+   "apex_led_at_start": 131,
+   "apex_won_when_leading": 120,
+   "texas_led_at_start": 221,
+   "texas_won_when_leading": 95
+  }
+ }
+}

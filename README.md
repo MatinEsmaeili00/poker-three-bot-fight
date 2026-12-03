@@ -19,18 +19,25 @@ None of these repositories was changed. This repository only downloads them and 
 |---|---|
 | **[How the three bots play](HOW_THEY_PLAY.md)** | Each bot's idea, how it makes a decision, its habits, strengths and weak spots, and how they match up. Plus a glossary of poker words. |
 | **[Games told in plain English](games-in-english/README.md)** | Real games from the real server, hand by hand: everyone's cards, every bet, who won each pot and why. |
-| [Results: 1,002 games offline](results/offline-1k/summary.md) | Win rates, chips, and how each bot plays, with a plain-English summary on top. |
+| [Results: 1,002 games on the real server](results/live-1k/summary.md) | Win rates, chips, and how each bot plays, with a plain-English summary on top. |
+| [Results: 1,002 games offline](results/offline-1k/summary.md) | The same deals offline. [Side by side with the real server](results/live-vs-offline-1k.md). |
 | [Online and offline give the same games](results/verify/README.md) | The check that the fast offline version plays exactly like the real server. |
 | [Live progress](results/progress.md) | Updated automatically every 10 minutes while games are running. |
 
-## What we found so far (1,002 offline games)
+## What we found so far (1,002 games on the real server, 1,002 offline)
 
-**The challenger wins the most games (48.5%), Apex is second (34.4%), and texas-bot third
-(17.1%).** A bot no better than the others would win 1 game in 3. These differences are far bigger
-than luck.
+| Bot | Games won, real server | Games won, offline | Chips per game, real server |
+|---|---|---|---|
+| **The challenger** | **48.5%** | **48.5%** | −9 |
+| Apex | 31.9% | 34.4% | **+119** |
+| texas-bot | 19.6% | 17.1% | −110 |
 
-**But Apex wins the most chips.** Apex averages +191 chips per game, the challenger −23 and
-texas-bot −168. Most of Apex's chips come from texas-bot. This sounds like a contradiction, but only
+**The challenger wins the most games, Apex is second, and texas-bot third,** both on the real
+server and offline. A bot no better than the others would win 1 game in 3. These differences are far
+bigger than luck.
+
+**But Apex wins the most chips.** Apex averages more than +100 chips per game, while the challenger is
+about even and texas-bot loses. Most of Apex's chips come from texas-bot. This sounds like a contradiction, but only
 first place counts:
 
 - **The challenger gets ahead by the middle of the game, then freezes.** Once it has more chips
@@ -60,9 +67,10 @@ decisions).
    spot. Each game ran once on the real server and once offline, with the same cards. All 300 came
    out identical: every card, bet, pot and chip count over 6,325 hands. The test bots deliberately
    triggered the tricky cases too: all-ins, side pots, refused moves, and running out of time.
-3. **Same results with the real bots.** The 1,002 games are also being played on the real server
-   with the same cards. Every live game replays exactly on the offline rules, and the win rates are
-   compared side by side.
+3. **Same results with the real bots.** The 1,002 games were also played on the real server, with
+   each bot's own program and the same cards. Every one of them replays exactly on the offline rules
+   (87,074 hands). The win rates agree within chance: 48.5% vs 48.5%, 31.9% vs 34.4%, and 19.6% vs
+   17.1%. How each bot plays matches to within about a point.
 
 Other offline simulators: Apex's own and the challenger's own also use the current server version.
 texas-bot's own simulator is a separate rewrite of the rules, not the official server, so the
@@ -77,9 +85,9 @@ numbers in texas-bot's README come from a slightly different game.
 | 3. Offline game runner, each bot playing exactly as its own program does | done |
 | 4. Live setup: the real server program and each bot's real program | done |
 | 5. Online and offline give the same games | done: 300 of 300 identical |
-| 6. 1,000 games | offline **done**; on the real server running (same cards) |
+| 6. 1,000 games | **done**: 1,002 on the real server (0 failures) and 1,002 offline, same cards |
 | 7. 10,000 games | offline running |
-| 8. Plain-English pages | [how they play](HOW_THEY_PLAY.md) and [game stories](games-in-english/README.md) done (from the first ~500 live games; refreshed at the end) |
+| 8. Plain-English pages | [how they play](HOW_THEY_PLAY.md) and [game stories](games-in-english/README.md) done (from the 1,002 real-server games) |
 
 ## What is recorded, and how to read it
 
