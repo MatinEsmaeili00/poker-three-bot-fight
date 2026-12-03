@@ -1,0 +1,6 @@
+# The four original repositories, used unchanged at these commits (setup.sh clones them into vendor/).
+# folder                     commit                                    repository
+ai-poker-server              0382d601433e2ea20939ee89358300232734aca7  https://github.com/binaya07/ai-poker-server.git
+poker-tournament-ai          125b4d2bcd8bc0c8fcbbdba8e718639bf6f2c220  https://github.com/MatinEsmaeili00/poker-tournament-ai.git
+texas-bot                    fd2a2eaba22f703df26752e66f74d590bc9aaae9  https://github.com/longseason/texas-bot.git
+csc4444-poker-challenger     cacf87129430554dcaf378d343dc2092abd8a2ca  https://github.com/GavinCouch/csc4444-poker-challenger.git

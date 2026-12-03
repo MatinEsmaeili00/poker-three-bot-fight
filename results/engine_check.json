@@ -1,0 +1,53 @@
+{
+  "server_url": "https://github.com/binaya07/ai-poker-server.git",
+  "pinned_commit": "0382d601433e2ea20939ee89358300232734aca7",
+  "vendor_head": "0382d601433e2ea20939ee89358300232734aca7",
+  "github_master_now": "0382d601433e2ea20939ee89358300232734aca7",
+  "pinned_is_newest": true,
+  "files": {
+    "app/engine.py": {
+      "vendor_sha256": "f1b1937f94d870e5afab27d29444d4aecb296b795955f08edcc4cec163c56e59",
+      "github_master_sha256": "f1b1937f94d870e5afab27d29444d4aecb296b795955f08edcc4cec163c56e59",
+      "identical": true
+    },
+    "app/server.py": {
+      "vendor_sha256": "f0f43c4d0aa2e2ec82730113a2e0ceb746927b13d984e70c82ec825aaff968e9",
+      "github_master_sha256": "f0f43c4d0aa2e2ec82730113a2e0ceb746927b13d984e70c82ec825aaff968e9",
+      "identical": true
+    },
+    "app/config.py": {
+      "vendor_sha256": "47be3b655b190409b20559ffdb49d8f925f54308bb0c4f69dc8c92695ac196fe",
+      "github_master_sha256": "47be3b655b190409b20559ffdb49d8f925f54308bb0c4f69dc8c92695ac196fe",
+      "identical": true
+    },
+    "config.toml": {
+      "vendor_sha256": "308397e69c840eabf476af9e5d2f0c3775ff72f72a0d9f2ffe258c95a1694690",
+      "github_master_sha256": "308397e69c840eabf476af9e5d2f0c3775ff72f72a0d9f2ffe258c95a1694690",
+      "identical": true
+    }
+  },
+  "last_engine_change_on_master": "643a594 2026-11-30 added bar graph",
+  "bot_repo_simulators": {
+    "poker-tournament-ai (arena/)": {
+      "engine": "official engine imported unchanged (scripts/get_engine.py)",
+      "pinned_commit": "0382d601433e2ea20939ee89358300232734aca7",
+      "same_as_master": true,
+      "pinned_hashes_match_master": true
+    },
+    "csc4444-poker-challenger (evaluation/)": {
+      "engine": "official engine at a pinned commit (evaluation/README.md)",
+      "pinned_commit": "0382d601433e2ea20939ee89358300232734aca7",
+      "same_as_master": true
+    },
+    "texas-bot (sim/engine.py)": {
+      "engine": "its own re-implementation ('Minimal no-limit hold'em engine'), not the official code",
+      "pinned_commit": null,
+      "same_as_master": false
+    }
+  },
+  "this_repo_offline_arena": {
+    "engine": "official app/engine.py imported from vendor/ai-poker-server (no copy, no edit)",
+    "commit": "0382d601433e2ea20939ee89358300232734aca7",
+    "same_as_master": true
+  }
+}
