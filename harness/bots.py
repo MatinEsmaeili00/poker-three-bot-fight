@@ -180,4 +180,7 @@ SEATS = {"apex": ApexSeat, "texas": TexasSeat, "challenger": ChallengerSeat}
 
 
 def make_seat(name, player_id, seed):
+    if name not in SEATS:                         # s1, s2, s3: deterministic test bots
+        from .live.scripted import ScriptedSeat
+        return ScriptedSeat(player_id, seed)
     return SEATS[name](player_id, seed)

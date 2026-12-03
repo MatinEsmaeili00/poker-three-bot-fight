@@ -49,7 +49,7 @@ class Game:
                              "fallback_after_reject": 0, "timeouts": 0, "no_response": 0,
                              "crashed": False, "problems": {}} for name in self.order}
         for name in self.order:
-            self.seats[name] = make_seat(name, name, bot_seeds[name])
+            self.seats[name] = make_seat(name, name, bot_seeds.get(name))
         self.hands = []
         self.hand = None
 
@@ -193,7 +193,7 @@ class Game:
         e = self.engine
         t0 = time.perf_counter()
         for name in self.order:                      # bots join one by one
-            e.add_player(name, NAMES[name])
+            e.add_player(name, NAMES.get(name, name))
             self.connected.append(name)
             self.broadcast()
         self.running = True                          # instructor presses Start

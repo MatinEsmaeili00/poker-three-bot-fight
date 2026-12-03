@@ -28,8 +28,9 @@ ORDERS = list(itertools.permutations(BOTS))
 CHUNK = 1000                         # games per output file
 
 
-def game_plan(i, seed_base):
-    return {"game": i, "deck_seed": seed_base + i // 6, "order": list(ORDERS[i % 6])}
+def game_plan(i, seed_base, lineup=BOTS):
+    orders = list(itertools.permutations(lineup))
+    return {"game": i, "deck_seed": seed_base + i // 6, "order": list(orders[i % 6])}
 
 
 def _init():
@@ -38,7 +39,7 @@ def _init():
 
 def _play(plan):
     from .arena import play_game
-    result = play_game(plan["order"], plan["deck_seed"])
+    result = play_game(plan["order"], plan["deck_seed"], plan.get("bot_seeds"))
     return {"game": plan["game"], **result}
 
 
@@ -48,16 +49,18 @@ def main(argv=None):
     ap.add_argument("--out", required=True)
     ap.add_argument("--seed-base", type=int, default=1)
     ap.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 4))
+    ap.add_argument("--lineup", default=",".join(BOTS), help="three bot names (s1,s2,s3 = scripted test bots)")
     args = ap.parse_args(argv)
+    lineup = tuple(args.lineup.split(","))
 
     from .bots import make_seat
     make_seat("challenger", "warmup", 0)      # compile the challenger's C kernel once, before forking
 
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    plans = [game_plan(i, args.seed_base) for i in range(args.games)]
+    plans = [game_plan(i, args.seed_base, lineup) for i in range(args.games)]
     (out / "plan.json").write_text(json.dumps({"games": args.games, "seed_base": args.seed_base,
-                                               "orders": ORDERS, "workers": args.workers}, indent=1) + "\n")
+                                               "orders": list(itertools.permutations(lineup)), "workers": args.workers}, indent=1) + "\n")
     done, buffer, start = 0, {}, time.time()
     next_to_write, files = 0, {}
 
@@ -82,8 +85,9 @@ def main(argv=None):
                 print(f"{done}/{args.games} games  {rate:.1f}/s  eta {(args.games - done) / rate:.0f}s", flush=True)
     for f in files.values():
         f.close()
-    from .analyze import write_summary
-    write_summary(out)
+    if lineup == BOTS:
+        from .analyze import write_summary
+        write_summary(out)
     return 0
 
 
