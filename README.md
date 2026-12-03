@@ -20,8 +20,8 @@ their code exactly as shipped.
 |---|---|
 | 1. Fresh clones at the newest commits, environment built | done |
 | 2. Offline engine is the server's current code | **done**: identical files (below) |
-| 3. Offline arena + bot adapters | in progress |
-| 4. Live harness (real server, real bot clients) | to do |
+| 3. Offline arena + bot adapters | **done**: `harness/arena.py`, `harness/bots.py` (60-game smoke test: 0 illegal, 0 timeouts) |
+| 4. Live harness (real server, real bot clients) | in progress |
 | 5. Same seeds online and offline give the same games | to do |
 | 6. 1,000 games | to do |
 | 7. 10,000 games | to do |
