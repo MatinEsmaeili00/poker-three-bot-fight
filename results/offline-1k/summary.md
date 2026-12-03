@@ -1,4 +1,4 @@
-# Results: offline-1k
+# Offline: 1,002 games
 
 1,002 games (167 deck seeds × 6 seatings). 3 players, 1,000 chips each, blinds 10/20, up to 100 hands; most chips at the end wins.
 
@@ -15,6 +15,14 @@ Head to head (share of games finishing with more chips than the other):
 | Apex vs texas-bot | Apex 64.7%, texas-bot 35.3% |
 | Apex vs challenger | Apex 41.6%, challenger 58.4% |
 | challenger vs texas-bot | challenger 57.8%, texas-bot 42.2% |
+
+Chip flow (net chips per game one bot took from the other, summed over all hands):
+
+| Pair | Net chips per game |
+|---|---|
+| Apex vs texas-bot | Apex +173 from texas-bot |
+| Apex vs challenger | Apex +18 from challenger |
+| challenger vs texas-bot | texas-bot +5 from challenger |
 
 Games: 87.3 hands on average; 28.5% ended early with one bot holding every chip; 71.9% went the full 100 hands.
 

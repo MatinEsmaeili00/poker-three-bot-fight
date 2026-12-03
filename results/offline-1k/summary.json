@@ -132,6 +132,11 @@
    "chips_per_hand": -0.3373645426961422
   }
  },
+ "chip_flow": {
+  "apex>texas": 172.686626746507,
+  "apex>challenger": 18.129740518962077,
+  "challenger>texas": -5.172654690618763
+ },
  "biggest_pots": [
   {
    "pot": 3000,

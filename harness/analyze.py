@@ -89,6 +89,27 @@ def style(games):
     return out
 
 
+def chip_flow(games):
+    """Average chips per game that moved from one bot to another.
+
+    In each hand a loser's chips are split among that hand's winners in proportion to what each
+    won. Returns {"a>b": net chips per game that a took from b}."""
+    flow = defaultdict(float)
+    for g in games:
+        for h in g["hands"]:
+            net = {p: h["end"].get(p, 0) - h["start"].get(p, 0) for p in h["start"]}
+            won = sum(v for v in net.values() if v > 0)
+            if not won:
+                continue
+            for loser, lv in net.items():
+                if lv < 0:
+                    for winner, wv in net.items():
+                        if wv > 0:
+                            flow[(loser, winner)] += -lv * wv / won
+    n = len(games)
+    return {f"{a}>{b}": (flow[(b, a)] - flow[(a, b)]) / n for a in BOTS for b in BOTS if a < b}
+
+
 def summarize(games):
     n = len(games)
     out = {"games": n, "deck_seeds": len({g["deck_seed"] for g in games}), "bots": {}}
@@ -145,6 +166,7 @@ def summarize(games):
                     first_out[b2] += 1 / sum(1 for v in when.values() if v == first)
     out["busted_first"] = {b: first_out[b] / n for b in BOTS}
     out["style"] = style(games)
+    out["chip_flow"] = chip_flow(games)
     biggest = sorted(((h["pot"] or 0, g["game"], h["n"], h["won"]) for g in games for h in g["hands"]), reverse=True)[:5]
     out["biggest_pots"] = [{"pot": p, "game": gi, "hand": hn, "won": w} for p, gi, hn, w in biggest]
     out["seconds_per_game"] = sum(g["seconds"] for g in games) / n
@@ -173,6 +195,12 @@ def to_markdown(s, title):
     for k, v in s["head_to_head"].items():
         a, b = k.split(">")
         L.append(f"| {LABEL[a]} vs {LABEL[b]} | {LABEL[a]} {pct(v)}, {LABEL[b]} {pct(1 - v)} |")
+    L += ["", "Chip flow (net chips per game one bot took from the other, summed over all hands):", "",
+          "| Pair | Net chips per game |", "|---|---|"]
+    for k, v in s["chip_flow"].items():
+        a, b = k.split(">")
+        winner, loser = (a, b) if v >= 0 else (b, a)
+        L.append(f"| {LABEL[a]} vs {LABEL[b]} | {LABEL[winner]} +{abs(v):.0f} from {LABEL[loser]} |")
     L += ["", f"Games: {s['hands_per_game']:.1f} hands on average; {pct(s['ended_by_bust'])} ended early with one "
           f"bot holding every chip; {pct(s['went_to_100_hands'])} went the full 100 hands.", "",
           "Win rate by seat (seat 1 joins first and has the first button):", "",
